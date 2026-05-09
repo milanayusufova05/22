@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milana Dev &#8212; &#1057;&#1072;&#1081;&#1090;&#1099; &#1087;&#1086;&#1076; &#1082;&#1083;&#1102;&#1095;</title>
+<style>
+:root {
+  --cream:      #fdf8f2;
+  --beige:      #f4ebe0;
+  --rose-pale:  #fceaea;
+  --rose-mid:   #f0c4bc;
+  --rose:       #c97b76;
+  --rose-dark:  #a85e59;
+  --blue-pale:  #ddeef8;
+  --blue-mid:   #a8cceb;
+  --blue:       #6899c4;
+  --warm-dark:  #2c1c18;
+  --warm-body:  #4a3530;
+  --warm-muted: #9a8078;
+  --white:      #ffffff;
+  --r-lg: 18px;
+  --r-pill: 100px;
+  --sh: 0 2px 20px rgba(160,80,70,0.09);
+  --font-h: Georgia, 'Times New Roman', serif;
+  --font-b: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-b);
+  background: var(--cream);
+  color: var(--warm-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 99;
+height: 56px;
+display: flex; align-items: center; justify-content: space-between;
+padding: 0 28px;
+background: rgba(253,248,242,0.90);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+border-bottom: 1px solid var(–rose-mid);
+}
+.nav-logo {
+font-family: var(–font-h);
+font-size: 1.05rem;
+color: var(–rose-dark);
+text-decoration: none;
+letter-spacing: 0.03em;
+}
+.nav-btn {
+background: var(–rose);
+color: var(–white);
+border: none;
+border-radius: var(–r-pill);
+padding: 8px 20px;
+font-family: var(–font-b);
+font-size: 0.85rem; font-weight: 600;
+text-decoration: none; cursor: pointer;
+transition: background .2s, transform .15s;
+}
+.nav-btn:hover { background: var(–rose-dark); transform: translateY(-1px); }
+
+/* HERO */
+#hero {
+min-height: 100vh;
+display: flex; align-items: center;
+padding: 80px 28px 60px;
+background:
+radial-gradient(ellipse 55% 55% at 85% 20%, #f5d8d4 0%, transparent 60%),
+radial-gradient(ellipse 45% 50% at 10% 80%, #d8eef8 0%, transparent 55%),
+var(–cream);
+}
+.hero-inner { max-width: 620px; }
+.hero-tag {
+display: inline-flex; align-items: center; gap: 8px;
+background: var(–white);
+border: 1px solid var(–rose-mid);
+border-radius: var(–r-pill);
+padding: 5px 14px;
+font-size: 0.78rem;
+color: var(–rose-dark);
+font-weight: 600;
+letter-spacing: 0.05em;
+margin-bottom: 28px;
+}
+.hero-tag::before {
+content: ‘’;
+width: 7px; height: 7px;
+border-radius: 50%;
+background: var(–rose);
+display: block;
+}
+h1 {
+font-family: var(–font-h);
+font-size: clamp(2rem, 5.5vw, 3.4rem);
+line-height: 1.2;
+color: var(–warm-dark);
+margin-bottom: 18px;
+letter-spacing: -0.02em;
+}
+h1 em { font-style: italic; color: var(–rose); }
+.hero-sub {
+font-size: clamp(0.95rem, 2vw, 1.08rem);
+line-height: 1.7;
+color: var(–warm-muted);
+margin-bottom: 36px;
+max-width: 480px;
+}
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-rose {
+background: var(–rose);
+color: var(–white);
+border: none; border-radius: var(–r-pill);
+padding: 14px 32px;
+font-family: var(–font-b);
+font-size: 0.95rem; font-weight: 600;
+text-decoration: none; display: inline-block; cursor: pointer;
+box-shadow: 0 6px 20px rgba(201,123,118,0.30);
+transition: background .2s, transform .15s, box-shadow .2s;
+}
+.btn-rose:hover { background: var(–rose-dark); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(201,123,118,0.38); }
+.btn-out {
+background: transparent;
+color: var(–rose-dark);
+border: 1.5px solid var(–rose-mid);
+border-radius: var(–r-pill);
+padding: 13px 28px;
+font-family: var(–font-b);
+font-size: 0.95rem; font-weight: 600;
+text-decoration: none; display: inline-block; cursor: pointer;
+transition: border-color .2s, background .2s, transform .15s;
+}
+.btn-out:hover { border-color: var(–rose); background: var(–rose-pale); transform: translateY(-2px); }
+
+/* SHARED */
+section { padding: 72px 28px; }
+.wrap { max-width: 920px; margin: 0 auto; }
+.sh {
+font-family: var(–font-h);
+font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+color: var(–warm-dark);
+line-height: 1.28;
+margin-bottom: 10px;
+}
+.sm {
+font-size: 0.95rem;
+color: var(–warm-muted);
+line-height: 1.6;
+margin-bottom: 44px;
+}
+
+/* SERVICES */
+#services { background: var(–white); }
+.cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+gap: 16px;
+}
+.card {
+background: var(–cream);
+border: 1px solid var(–beige);
+border-radius: var(–r-lg);
+padding: 26px 22px;
+transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.card:hover { transform: translateY(-5px); box-shadow: var(–sh); border-color: var(–rose-mid); }
+.card-ico {
+width: 40px; height: 40px;
+background: var(–rose-pale);
+border-radius: 10px;
+display: flex; align-items: center; justify-content: center;
+font-size: 1.15rem;
+margin-bottom: 14px;
+}
+.card h3 { font-family: var(–font-h); font-size: 1rem; color: var(–warm-dark); margin-bottom: 6px; }
+.card p { font-size: 0.86rem; color: var(–warm-muted); line-height: 1.55; }
+
+/* PROCESS */
+#process {
+background:
+radial-gradient(ellipse 70% 80% at 100% 50%, #fde8e5 0%, transparent 55%),
+radial-gradient(ellipse 50% 60% at 0% 50%, #d8eef8 0%, transparent 50%),
+var(–cream);
+}
+.steps {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 20px;
+}
+.step { display: flex; flex-direction: column; gap: 10px; }
+.step-num {
+font-family: var(–font-h);
+font-size: 2.2rem;
+color: var(–rose-mid);
+line-height: 1;
+}
+.step h3 { font-family: var(–font-h); font-size: 0.98rem; color: var(–warm-dark); }
+.step p { font-size: 0.84rem; color: var(–warm-muted); line-height: 1.5; }
+.step-line {
+width: 28px; height: 2px;
+background: var(–rose-mid);
+margin-top: 4px;
+transition: width .25s, background .25s;
+}
+.step:hover .step-line { width: 52px; background: var(–rose); }
+
+/* CTA */
+#cta { background: var(–white); text-align: center; }
+#cta .sh { margin-bottom: 12px; }
+#cta .sm { max-width: 420px; margin-left: auto; margin-right: auto; }
+.cta-note { margin-top: 14px; font-size: 0.8rem; color: var(–warm-muted); }
+.cta-links { margin-top: 24px; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.cta-link { font-size: 0.85rem; color: var(–blue); text-decoration: none; font-weight: 600; transition: color .2s; }
+.cta-link:hover { color: var(–blue-mid); }
+
+/* FOOTER */
+footer {
+background: var(–warm-dark);
+color: rgba(255,255,255,0.38);
+text-align: center;
+padding: 24px;
+font-size: 0.78rem;
+}
+footer a { color: var(–rose-mid); text-decoration: none; }
+
+/* MOBILE */
+@media (max-width: 599px) {
+section { padding: 56px 20px; }
+nav { padding: 0 18px; }
+h1 { font-size: 1.9rem; }
+.hero-btns { flex-direction: column; }
+.btn-rose, .btn-out { text-align: center; }
+.cards { grid-template-columns: 1fr; }
+.steps { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+}
+
+/* TABLET */
+@media (min-width: 600px) and (max-width: 1023px) {
+h1 { font-size: 2.4rem; }
+.cards { grid-template-columns: repeat(2, 1fr); }
+.steps { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Milana&#95;Dev</a>
+  <a class="nav-btn" href="#cta">&#1053;&#1072;&#1087;&#1080;&#1089;&#1072;&#1090;&#1100;</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">&#1042;&#1077;&#1073;-&#1088;&#1072;&#1079;&#1088;&#1072;&#1073;&#1086;&#1090;&#1082;&#1072;</span>
+    <h1>
+      &#1057;&#1072;&#1081;&#1090;&#1099;, &#1082;&#1086;&#1090;&#1086;&#1088;&#1099;&#1077;<br>
+      <em>&#1074;&#1099;&#1075;&#1083;&#1103;&#1076;&#1103;&#1090; &#1076;&#1086;&#1088;&#1086;&#1075;&#1086;</em><br>
+      &#1080; &#1087;&#1088;&#1086;&#1076;&#1072;&#1102;&#1090; &#1079;&#1072; &#1074;&#1072;&#1089;
+    </h1>
+    <p class="hero-sub">
+      &#1057;&#1086;&#1079;&#1076;&#1072;&#1102; &#1089;&#1072;&#1081;&#1090;&#1099; &#1076;&#1083;&#1103; &#1101;&#1082;&#1089;&#1087;&#1077;&#1088;&#1090;&#1086;&#1074; &#1080; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089;&#1072; &#8212; &#1073;&#1077;&#1079; &#1096;&#1072;&#1073;&#1083;&#1086;&#1085;&#1086;&#1074;, &#1089; &#1085;&#1091;&#1083;&#1103;. &#1054;&#1090;&#1083;&#1080;&#1095;&#1085;&#1086; &#1074;&#1099;&#1075;&#1083;&#1103;&#1076;&#1080;&#1090; &#1085;&#1072; &#1083;&#1102;&#1073;&#1086;&#1084; &#1091;&#1089;&#1090;&#1088;&#1086;&#1081;&#1089;&#1090;&#1074;&#1077;.
+    </p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-rose">&#1047;&#1072;&#1082;&#1072;&#1079;&#1072;&#1090;&#1100; &#1089;&#1072;&#1081;&#1090;</a>
+      <a href="#services" class="btn-out">&#1063;&#1090;&#1086; &#1074;&#1093;&#1086;&#1076;&#1080;&#1090; &#1074; &#1091;&#1089;&#1083;&#1091;&#1075;&#1091;</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2 class="sh">&#1063;&#1090;&#1086; &#1074;&#1099; &#1087;&#1086;&#1083;&#1091;&#1095;&#1072;&#1077;&#1090;&#1077;</h2>
+    <p class="sm">&#1042;&#1089;&#1105; &#1085;&#1077;&#1086;&#1073;&#1093;&#1086;&#1076;&#1080;&#1084;&#1086;&#1077; &#8212; &#1085;&#1080;&#1095;&#1077;&#1075;&#1086; &#1083;&#1080;&#1096;&#1085;&#1077;&#1075;&#1086;.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-ico">&#128396;&#65039;</div>
+        <h3>&#1051;&#1077;&#1085;&#1076;&#1080;&#1085;&#1075; &#1087;&#1086;&#1076; &#1091;&#1089;&#1083;&#1091;&#1075;&#1091;</h3>
+        <p>&#1054;&#1076;&#1085;&#1072; &#1094;&#1077;&#1083;&#1100; &#8212; &#1086;&#1076;&#1085;&#1072; &#1089;&#1090;&#1088;&#1072;&#1085;&#1080;&#1094;&#1072;. &#1052;&#1072;&#1082;&#1089;&#1080;&#1084;&#1091;&#1084; &#1079;&#1072;&#1103;&#1074;&#1086;&#1082;.</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">&#128100;</div>
+        <h3>&#1057;&#1072;&#1081;&#1090;-&#1074;&#1080;&#1079;&#1080;&#1090;&#1082;&#1072;</h3>
+        <p>&#1042;&#1072;&#1096; &#1083;&#1080;&#1095;&#1085;&#1099;&#1081; &#1073;&#1088;&#1077;&#1085;&#1076; &#1074; &#1089;&#1077;&#1090;&#1080; &#8212; &#1089;&#1086;&#1083;&#1080;&#1076;&#1085;&#1086; &#1080; &#1091;&#1073;&#1077;&#1076;&#1080;&#1090;&#1077;&#1083;&#1100;&#1085;&#1086;.</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">&#128247;</div>
+        <h3>&#1057;&#1072;&#1081;&#1090; &#1087;&#1086;&#1076; Instagram</h3>
+        <p>&#1055;&#1077;&#1088;&#1077;&#1074;&#1086;&#1076;&#1080;&#1090; &#1087;&#1086;&#1076;&#1087;&#1080;&#1089;&#1095;&#1080;&#1082;&#1086;&#1074; &#1074; &#1088;&#1077;&#1072;&#1083;&#1100;&#1085;&#1099;&#1093; &#1087;&#1086;&#1082;&#1091;&#1087;&#1072;&#1090;&#1077;&#1083;&#1077;&#1081;.</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">&#128241;</div>
+        <h3>&#1040;&#1076;&#1072;&#1087;&#1090;&#1080;&#1074;&#1085;&#1086;&#1089;&#1090;&#1100; + SEO</h3>
+        <p>&#1054;&#1090;&#1083;&#1080;&#1095;&#1085;&#1086; &#1074;&#1099;&#1075;&#1083;&#1103;&#1076;&#1080;&#1090; &#1085;&#1072; iPhone, iPad, &#1085;&#1086;&#1091;&#1090;&#1073;&#1091;&#1082;&#1077;. Google &#1077;&#1075;&#1086; &#1085;&#1072;&#1081;&#1076;&#1091;&#1090;.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2 class="sh">&#1050;&#1072;&#1082; &#1087;&#1088;&#1086;&#1093;&#1086;&#1076;&#1080;&#1090; &#1088;&#1072;&#1073;&#1086;&#1090;&#1072;</h2>
+    <p class="sm">&#1063;&#1077;&#1090;&#1099;&#1088;&#1077; &#1096;&#1072;&#1075;&#1072; &#8212; &#1080; &#1074;&#1072;&#1096; &#1089;&#1072;&#1081;&#1090; &#1075;&#1086;&#1090;&#1086;&#1074;.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-line"></div>
+        <h3>&#1054;&#1073;&#1089;&#1091;&#1078;&#1076;&#1077;&#1085;&#1080;&#1077;</h3>
+        <p>&#1056;&#1072;&#1079;&#1073;&#1080;&#1088;&#1072;&#1077;&#1084;&#1089;&#1103; &#1089; &#1079;&#1072;&#1076;&#1072;&#1095;&#1077;&#1081; &#1080; &#1094;&#1077;&#1083;&#1103;&#1084;&#1080;</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-line"></div>
+        <h3>&#1044;&#1080;&#1079;&#1072;&#1081;&#1085;</h3>
+        <p>&#1057;&#1090;&#1088;&#1091;&#1082;&#1090;&#1091;&#1088;&#1072; &#1080; &#1074;&#1080;&#1079;&#1091;&#1072;&#1083; &#1085;&#1072; &#1074;&#1072;&#1096;&#1077; &#1086;&#1076;&#1086;&#1073;&#1088;&#1077;&#1085;&#1080;&#1077;</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-line"></div>
+        <h3>&#1056;&#1072;&#1079;&#1088;&#1072;&#1073;&#1086;&#1090;&#1082;&#1072;</h3>
+        <p>&#1063;&#1080;&#1089;&#1090;&#1099;&#1081; &#1082;&#1086;&#1076;, &#1077;&#1097;&#1105; &#1088;&#1072;&#1079; &#1089;&#1086;&#1075;&#1083;&#1072;&#1089;&#1086;&#1074;&#1099;&#1074;&#1072;&#1077;&#1084;</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-line"></div>
+        <h3>&#1047;&#1072;&#1087;&#1091;&#1089;&#1082; &#128640;</h3>
+        <p>&#1057;&#1076;&#1072;&#1105;&#1084; &#1089;&#1072;&#1081;&#1090;, &#1087;&#1086;&#1084;&#1086;&#1075;&#1072;&#1102; &#1089; &#1088;&#1072;&#1079;&#1084;&#1077;&#1097;&#1077;&#1085;&#1080;&#1077;&#1084;</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <h2 class="sh">&#1043;&#1086;&#1090;&#1086;&#1074;&#1099; &#1087;&#1086;&#1083;&#1091;&#1095;&#1080;&#1090;&#1100; <em style="color:var(--rose);font-style:italic;">&#1089;&#1074;&#1086;&#1081; &#1089;&#1072;&#1081;&#1090;?</em></h2>
+    <p class="sm">&#1054;&#1073;&#1089;&#1091;&#1076;&#1080;&#1084; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090; &#1073;&#1077;&#1089;&#1087;&#1083;&#1072;&#1090;&#1085;&#1086; &#8212; &#1073;&#1077;&#1079; &#1086;&#1073;&#1103;&#1079;&#1072;&#1090;&#1077;&#1083;&#1100;&#1089;&#1090;&#1074; &#1080; &#1076;&#1072;&#1074;&#1083;&#1077;&#1085;&#1080;&#1103;.</p>
+    <a href="https://t.me/milanayusufova" target="_blank" rel="noopener" class="btn-rose">&#1053;&#1072;&#1087;&#1080;&#1089;&#1072;&#1090;&#1100; &#1074; Telegram</a>
+    <p class="cta-note">&#1054;&#1090;&#1074;&#1077;&#1095;&#1091; &#1074; &#1090;&#1077;&#1095;&#1077;&#1085;&#1080;&#1077; &#1085;&#1077;&#1089;&#1082;&#1086;&#1083;&#1100;&#1082;&#1080;&#1093; &#1095;&#1072;&#1089;&#1086;&#1074;</p>
+    <div class="cta-links">
+      <a href="https://instagram.com/dev_milana" target="_blank" rel="noopener" class="cta-link">&#64;dev_milana &#8212; Instagram</a>
+      <a href="https://t.me/milanayusufova" target="_blank" rel="noopener" class="cta-link">&#64;milanayusufova &#8212; Telegram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&#169; 2025 Milana&#95;Dev &#183; <a href="https://t.me/milanayusufova">Telegram</a> &#183; <a href="https://instagram.com/dev_milana">Instagram</a></p>
+</footer>
+
+</body>
+</html>
